@@ -6,7 +6,7 @@
 - 数据库：MySQL，库名 ry-vue，用户 root
 - 缓存：Redis，localhost:6379，无密码
 - 后端端口：8080，前端端口：80
-- 默认登录：admin  /  admin123
+- 默认登录：admin   /  admin123
 
 ## 项目结构
 - ruoyi-admin/ — 后端启动入口，Controller 层

@@ -15,6 +15,7 @@
 - ruoyi-framework/ — 框架核心（Security、Redis、拦截器）
 - ruoyi-generator/ — 代码生成器
 - ruoyi-quartz/ — 定时任务
+- ruoyi-ht/ — 华唐业务模块
 - ruoyi-ui/ — 前端 Vue 2 项目
 
 ## 业务背景
@@ -46,12 +47,28 @@
 
 ## 不可修改文件
 ruoyi-vue/
-├── ruoyi-admin/       # 系统入口（禁止修改）
-├── ruoyi-common/      # 公共工具（禁止修改）
-├── ruoyi-framework/   # 框架核心（禁止修改）
-├── ruoyi-generator/   # 代码生成（禁止修改）
-├── ruoyi-quartz/      # 定时任务（禁止修改）
-├── ruoyi-system/      # 系统模块（禁止修改）
+├── ruoyi-admin/       # 系统入口（禁止修改）  
+├── ruoyi-common/      # 公共工具（禁止修改）  
+├── ruoyi-framework/   # 框架核心（禁止修改）  
+├── ruoyi-generator/   # 代码生成（禁止修改）  
+├── ruoyi-quartz/      # 定时任务（禁止修改）  ·
+├── ruoyi-system/      # 系统模块（禁止修改）  
+├── ruoyi-ht/          # 华唐业务模块（只在这个模块进行业务开发）
 └── pom.xml
 
-shishis
+
+## 建表规范
+- 表名前缀：ht_xx（华唐）  
+- 通用字段（每张业务表必须包含）：  
+  - xx_id       bigint       主键，自增  
+  - create_by   varchar(64)  创建者    
+  - create_time datetime     创建时间  
+  - update_by   varchar(64)  更新者  
+  - update_time datetime     更新时间  
+  - remark      varchar(500) 备注  
+  - del_flag    char(1)      删除标志（0正常 1删除）  
+
+
+  ## 字典类型命名规范
+  例如：客户类型：ht_customer_type（客户类型_type）
+  格式为： ht_模块名称_xx(字典类型)

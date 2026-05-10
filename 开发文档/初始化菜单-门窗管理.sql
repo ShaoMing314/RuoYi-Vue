@@ -1,0 +1,2 @@
+INSERT INTO sys_menu (menu_id, menu_name, parent_id, order_num, path, component, query, route_name, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, remark)
+VALUES (2000, '门窗管理', 0, 5, 'ht', NULL, '', '', 1, 0, 'M', '0', '0', '', 'door', 'admin', sysdate(), '门窗管理目录');

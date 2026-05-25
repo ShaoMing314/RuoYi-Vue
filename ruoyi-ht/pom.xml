@@ -16,11 +16,11 @@
     </description>
 
     <dependencies>
-
-        <!-- Spring Boot Web -->
+    
+        <!-- 核心模块-->
         <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
+            <groupId>com.ruoyi</groupId>
+            <artifactId>ruoyi-framework</artifactId>
         </dependency>
 
         <!-- 通用工具-->

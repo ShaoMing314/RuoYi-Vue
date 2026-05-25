@@ -138,8 +138,26 @@
             ></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="客户ID" prop="customerId">
-          <el-input v-model="form.customerId" placeholder="请输入客户ID" />
+        <el-form-item label="客户名称" prop="customerId">
+          <el-select
+            v-model="form.customerId"
+            filterable
+            remote
+            placeholder="请输入客户名称搜索"
+            :remote-method="getCustomerList"
+            :loading="customerLoading"
+            @focus="getCustomerList('')"
+          >
+            <el-option
+              v-for="item in customerOptions"
+              :key="item.customerId"
+              :label="item.customerName"
+              :value="item.customerId"
+            >
+              <span style="float: left">{{ item.customerName }}</span>
+              <span style="float: right; color: #8492a6; font-size: 13px">{{ item.customerPhone }}</span>
+            </el-option>
+          </el-select>
         </el-form-item>
         <el-form-item label="产品型号" prop="model">
           <el-input v-model="form.model" placeholder="请输入产品型号" />
@@ -171,6 +189,7 @@
 
 <script>
 import { listProduct, getProduct, delProduct, addProduct, updateProduct } from "@/api/ht/product"
+import { selectCustomer } from "@/api/ht/customer"
 
 export default {
   name: "Product",
@@ -178,6 +197,8 @@ export default {
   data() {
     return {
       loading: true,
+      customerLoading: false,
+      customerOptions: [],
       ids: [],
       single: true,
       multiple: true,
@@ -214,6 +235,13 @@ export default {
     this.getList()
   },
   methods: {
+    getCustomerList(query) {
+      this.customerLoading = true
+      selectCustomer({ customerName: query }).then(response => {
+        this.customerOptions = response.data || []
+        this.customerLoading = false
+      })
+    },
     getList() {
       this.loading = true
       listProduct(this.queryParams).then(response => {

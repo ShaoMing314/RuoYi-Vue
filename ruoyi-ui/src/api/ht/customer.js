@@ -8,6 +8,14 @@ export function listCustomer(query) {
   })
 }
 
+export function selectCustomer(query) {
+  return request({
+    url: '/ht/customer/select',
+    method: 'get',
+    params: query
+  })
+}
+
 export function getCustomer(customerId) {
   return request({
     url: '/ht/customer/' + customerId,

@@ -67,6 +67,16 @@ public class HtCustomerController extends BaseController {
     }
 
     /**
+     * 查询客户管理列表（下拉选择用）
+     */
+    @PreAuthorize("@ss.hasPermi('ht:customer:list')")
+    @GetMapping("/select")
+    public AjaxResult select(HtCustomer htCustomer) {
+        List<HtCustomer> list = customerService.selectHtCustomerList(htCustomer);
+        return success(list);
+    }
+
+    /**
      * 新增客户管理
      */
     @PreAuthorize("@ss.hasPermi('ht:customer:add')")

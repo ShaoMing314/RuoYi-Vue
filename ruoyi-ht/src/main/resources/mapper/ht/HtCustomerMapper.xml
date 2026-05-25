@@ -88,14 +88,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where customer_id = #{customerId}
     </update>
 
-    <delete id="deleteHtCustomerById" parameterType="Long">
-        delete from ht_customer where customer_id = #{customerId}
-    </delete>
+    <update id="deleteHtCustomerById" parameterType="Long">
+        update ht_customer set del_flag = '1' where customer_id = #{customerId}
+    </update>
 
-    <delete id="deleteHtCustomerByIds" parameterType="Long">
-        delete from ht_customer where customer_id in
+    <update id="deleteHtCustomerByIds" parameterType="Long">
+        update ht_customer set del_flag = '1' where customer_id in
         <foreach item="customerId" collection="array" open="(" separator="," close=")">
             #{customerId}
         </foreach>
-    </delete>
+    </update>
 </mapper>

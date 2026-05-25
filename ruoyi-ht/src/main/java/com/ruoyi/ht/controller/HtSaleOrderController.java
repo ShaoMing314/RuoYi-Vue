@@ -73,6 +73,9 @@ public class HtSaleOrderController extends BaseController {
     @Log(title = "销售订单", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody HtSaleOrder htSaleOrder) {
+        if (htSaleOrder.getOrderItemList() == null || htSaleOrder.getOrderItemList().isEmpty()) {
+            return AjaxResult.error("请至少添加一个订单明细");
+        }
         return toAjax(htSaleOrderService.insertHtSaleOrder(htSaleOrder));
     }
 
@@ -83,6 +86,9 @@ public class HtSaleOrderController extends BaseController {
     @Log(title = "销售订单", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody HtSaleOrder htSaleOrder) {
+        if (htSaleOrder.getOrderItemList() == null || htSaleOrder.getOrderItemList().isEmpty()) {
+            return AjaxResult.error("请至少添加一个订单明细");
+        }
         return toAjax(htSaleOrderService.updateHtSaleOrder(htSaleOrder));
     }
 

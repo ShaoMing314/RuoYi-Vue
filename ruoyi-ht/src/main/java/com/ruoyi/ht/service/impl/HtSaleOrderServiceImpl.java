@@ -218,11 +218,29 @@ public class HtSaleOrderServiceImpl implements IHtSaleOrderService {
 
     /**
      * 生成订单编号
+     * 规则: order-YYYY-MM-DD-XXX (如: order-2026-05-26-001)
      *
      * @return 订单编号
      */
     private String generateOrderNo() {
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
-        return "SO" + sdf.format(new Date());
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        String datePrefix = "order-" + sdf.format(new Date()) + "-";
+        
+        // 查询当天最大订单编号
+        String maxOrderNo = htSaleOrderMapper.selectMaxOrderNoByDate(datePrefix);
+        
+        int sequence = 1;
+        if (maxOrderNo != null && !maxOrderNo.isEmpty()) {
+            // 提取序号并加1
+            String lastSequence = maxOrderNo.substring(maxOrderNo.lastIndexOf("-") + 1);
+            try {
+                sequence = Integer.parseInt(lastSequence) + 1;
+            } catch (NumberFormatException e) {
+                sequence = 1;
+            }
+        }
+        
+        // 格式化序号为3位
+        return datePrefix + String.format("%03d", sequence);
     }
 }

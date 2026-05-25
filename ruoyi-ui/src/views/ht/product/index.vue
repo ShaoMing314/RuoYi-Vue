@@ -89,14 +89,14 @@
           <dict-tag :options="dict.type.ht_product_type" :value="scope.row.productType"/>
         </template>
       </el-table-column>
-      <el-table-column label="客户ID" align="center" prop="customerId" />
+      <el-table-column label="客户名称" align="center" prop="customerName" />
       <el-table-column label="产品型号" align="center" prop="model" />
       <el-table-column label="计价方式" align="center" prop="priceUnit">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.ht_price_unit" :value="scope.row.priceUnit"/>
         </template>
       </el-table-column>
-      <el-table-column label="单价" align="center" prop="unitPrice" />
+      <el-table-column label="单价(元)" align="center" prop="unitPrice" />
       <el-table-column label="备注" align="center" prop="remark" :show-overflow-tooltip="true" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
@@ -237,8 +237,10 @@ export default {
   methods: {
     getCustomerList(query) {
       this.customerLoading = true
-      selectCustomer({ customerName: query }).then(response => {
+      return selectCustomer({ customerName: query }).then(response => {
         this.customerOptions = response.data || []
+        this.customerLoading = false
+      }).catch(() => {
         this.customerLoading = false
       })
     },
@@ -281,14 +283,18 @@ export default {
     },
     handleAdd() {
       this.reset()
+      this.getCustomerList('')
       this.open = true
       this.title = "添加产品价格"
     },
     handleUpdate(row) {
       this.reset()
       const priceId = row.priceId || this.ids
-      getProduct(priceId).then(response => {
-        this.form = response.data
+      Promise.all([
+        getProduct(priceId),
+        this.getCustomerList('')
+      ]).then(([productResponse]) => {
+        this.form = productResponse.data
         this.open = true
         this.title = "修改产品价格"
       })

@@ -37,7 +37,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="customerName != null  and customerName != ''">and customer_name like concat('%', #{customerName}, '%')</if>
             <if test="status != null  and status != ''">and status = #{status}</if>
             <if test="address != null  and address != ''">and address like concat('%', #{address}, '%')</if>
-            <if test="delFlag != null and delFlag != ''">and del_flag = #{delFlag}</if>
+            and del_flag = '0'
             <if test="params.beginTime != null and params.beginTime != ''">and date_format(create_time,'%y%m%d') &gt;= date_format(#{params.beginTime},'%y%m%d')</if>
             <if test="params.endTime != null and params.endTime != ''">and date_format(create_time,'%y%m%d') &lt;= date_format(#{params.endTime},'%y%m%d')</if>
         </where>
@@ -46,7 +46,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <select id="selectHtSaleOrderById" parameterType="Long" resultMap="HtSaleOrderResult">
         <include refid="selectHtSaleOrderVo"/>
-        where sale_order_id = #{saleOrderId}
+        where sale_order_id = #{saleOrderId} and del_flag = '0'
+    </select>
+
+    <select id="selectMaxOrderNoByDate" resultType="String">
+        select max(order_no) from ht_sale_order where order_no like concat(#{prefix}, '%')
     </select>
 
     <insert id="insertHtSaleOrder" parameterType="com.ruoyi.ht.domain.HtSaleOrder" useGeneratedKeys="true" keyProperty="saleOrderId">

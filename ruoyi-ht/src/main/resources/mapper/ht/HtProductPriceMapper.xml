@@ -8,6 +8,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="priceId"    column="price_id"    />
         <result property="productType"    column="product_type"    />
         <result property="customerId"    column="customer_id"    />
+        <result property="customerName"    column="customer_name"    />
         <result property="model"    column="model"    />
         <result property="priceUnit"    column="price_unit"    />
         <result property="unitPrice"    column="unit_price"    />
@@ -20,42 +21,44 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectHtProductPriceVo">
-        select price_id, product_type, customer_id, model, price_unit, unit_price, create_by, create_time, update_by, update_time, remark, del_flag from ht_product_price
+        select p.price_id, p.product_type, p.customer_id, c.customer_name, p.model, p.price_unit, p.unit_price, p.create_by, p.create_time, p.update_by, p.update_time, p.remark, p.del_flag 
+        from ht_product_price p
+        left join ht_customer c on p.customer_id = c.customer_id
     </sql>
 
     <select id="selectHtProductPriceList" parameterType="com.ruoyi.ht.domain.HtProductPrice" resultMap="HtProductPriceResult">
         <include refid="selectHtProductPriceVo"/>
         <where>  
-            <if test="productType != null  and productType != ''">and product_type = #{productType}</if>
-            <if test="customerId != null ">and customer_id = #{customerId}</if>
-            <if test="model != null  and model != ''">and model like concat('%', #{model}, '%')</if>
-            <if test="priceUnit != null  and priceUnit != ''">and price_unit = #{priceUnit}</if>
-            <if test="delFlag != null and delFlag != ''">and del_flag = #{delFlag}</if>
+            <if test="productType != null  and productType != ''">and p.product_type = #{productType}</if>
+            <if test="customerId != null ">and p.customer_id = #{customerId}</if>
+            <if test="model != null  and model != ''">and p.model like concat('%', #{model}, '%')</if>
+            <if test="priceUnit != null  and priceUnit != ''">and p.price_unit = #{priceUnit}</if>
+            <if test="delFlag != null and delFlag != ''">and p.del_flag = #{delFlag}</if>
         </where>
-        order by create_time desc
+        order by p.create_time desc
     </select>
 
     <select id="selectHtProductPriceById" parameterType="Long" resultMap="HtProductPriceResult">
         <include refid="selectHtProductPriceVo"/>
-        where price_id = #{priceId}
+        where p.price_id = #{priceId}
     </select>
 
     <select id="matchProductPrice" parameterType="com.ruoyi.ht.domain.HtProductPrice" resultMap="HtProductPriceResult">
         <include refid="selectHtProductPriceVo"/>
         <where>
-            product_type = #{productType}
-            and model = #{model}
-            and del_flag = '0'
+            p.product_type = #{productType}
+            and p.model = #{model}
+            and p.del_flag = '0'
             <choose>
                 <when test="customerId != null">
-                    and customer_id = #{customerId}
+                    and p.customer_id = #{customerId}
                 </when>
                 <otherwise>
-                    and customer_id is null
+                    and p.customer_id is null
                 </otherwise>
             </choose>
         </where>
-        order by customer_id desc
+        order by p.customer_id desc
         limit 1
     </select>
 

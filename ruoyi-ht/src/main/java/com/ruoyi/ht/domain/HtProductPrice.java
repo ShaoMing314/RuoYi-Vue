@@ -23,8 +23,10 @@ public class HtProductPrice extends BaseEntity {
     private String productType;
 
     /** 客户ID，为空则为默认价格 */
-    @Excel(name = "客户ID")
     private Long customerId;
+
+    /** 客户名称 */
+    private String customerName;
 
     /** 产品型号 */
     @Excel(name = "产品型号")
@@ -63,6 +65,14 @@ public class HtProductPrice extends BaseEntity {
 
     public Long getCustomerId() {
         return customerId;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public String getCustomerName() {
+        return customerName;
     }
 
     public void setModel(String model) {

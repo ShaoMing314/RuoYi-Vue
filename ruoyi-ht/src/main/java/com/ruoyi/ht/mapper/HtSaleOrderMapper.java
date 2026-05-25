@@ -28,6 +28,14 @@ public interface HtSaleOrderMapper {
     public List<HtSaleOrder> selectHtSaleOrderList(HtSaleOrder htSaleOrder);
 
     /**
+     * 查询当天最大订单编号
+     *
+     * @param prefix 日期前缀
+     * @return 当天最大订单编号
+     */
+    public String selectMaxOrderNoByDate(String prefix);
+
+    /**
      * 新增销售订单
      *
      * @param htSaleOrder 销售订单

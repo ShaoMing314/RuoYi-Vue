@@ -106,7 +106,6 @@
           </el-table>
         </template>
       </el-table-column>
-      <el-table-column label="订单ID" align="center" prop="saleOrderId" width="80" />
       <el-table-column label="订单编号" align="center" prop="orderNo" width="180" />
       <el-table-column label="客户名称" align="center" prop="customerName" />
       <el-table-column label="联系电话" align="center" prop="customerPhone" />
@@ -165,8 +164,27 @@
 
     <el-dialog :title="title" :visible.sync="open" width="800px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="100px">
-        <el-form-item label="客户名称" prop="customerName">
-          <el-input v-model="form.customerName" placeholder="请输入客户名称" />
+        <el-form-item label="客户名称" prop="customerId">
+          <el-select
+            v-model="form.customerId"
+            filterable
+            remote
+            placeholder="请输入客户名称搜索"
+            :remote-method="getCustomerList"
+            :loading="customerLoading"
+            @change="handleCustomerChange"
+            @focus="getCustomerList('')"
+          >
+            <el-option
+              v-for="item in customerOptions"
+              :key="item.customerId"
+              :label="item.customerName"
+              :value="item.customerId"
+            >
+              <span style="float: left">{{ item.customerName }}</span>
+              <span style="float: right; color: #8492a6; font-size: 13px">{{ item.customerPhone }}</span>
+            </el-option>
+          </el-select>
         </el-form-item>
         <el-form-item label="联系电话" prop="customerPhone">
           <el-input v-model="form.customerPhone" placeholder="请输入联系电话" />
@@ -274,6 +292,7 @@
 <script>
 import { listSaleOrder, getSaleOrder, delSaleOrder, addSaleOrder, updateSaleOrder, cancelSaleOrder, changeSaleOrderStatus } from "@/api/ht/saleOrder"
 import { matchProductPrice } from "@/api/ht/product"
+import { selectCustomer } from "@/api/ht/customer"
 
 export default {
   name: "SaleOrder",
@@ -281,6 +300,8 @@ export default {
   data() {
     return {
       loading: true,
+      customerLoading: false,
+      customerOptions: [],
       ids: [],
       single: true,
       multiple: true,
@@ -299,7 +320,7 @@ export default {
       form: {},
       rules: {
         customerName: [
-          { required: true, message: "客户名称不能为空", trigger: "blur" }
+          { required: true, message: "客户名称不能为空", trigger: "change" }
         ]
       }
     }
@@ -319,6 +340,23 @@ export default {
     this.getList()
   },
   methods: {
+    getCustomerList(query) {
+      this.customerLoading = true
+      return selectCustomer({ customerName: query }).then(response => {
+        this.customerOptions = response.data || []
+        this.customerLoading = false
+      }).catch(() => {
+        this.customerLoading = false
+      })
+    },
+    handleCustomerChange(customerId) {
+      const customer = this.customerOptions.find(item => item.customerId === customerId)
+      if (customer) {
+        this.form.customerName = customer.customerName
+        this.form.customerPhone = customer.customerPhone
+        this.form.address = customer.customerAddress
+      }
+    },
     getList() {
       this.loading = true
       listSaleOrder(this.queryParams).then(response => {
@@ -342,6 +380,7 @@ export default {
       this.form = {
         saleOrderId: null,
         orderNo: null,
+        customerId: null,
         customerName: null,
         customerPhone: null,
         address: null,
@@ -367,14 +406,18 @@ export default {
     },
     handleAdd() {
       this.reset()
+      this.getCustomerList('')
       this.open = true
       this.title = "添加销售订单"
     },
     handleUpdate(row) {
       this.reset()
       const saleOrderId = row.saleOrderId || this.ids
-      getSaleOrder(saleOrderId).then(response => {
-        this.form = response.data
+      Promise.all([
+        getSaleOrder(saleOrderId),
+        this.getCustomerList('')
+      ]).then(([orderResponse]) => {
+        this.form = orderResponse.data
         this.open = true
         this.title = "修改销售订单"
       })
@@ -382,6 +425,10 @@ export default {
     submitForm() {
       this.$refs["form"].validate(valid => {
         if (valid) {
+          if (!this.form.orderItemList || this.form.orderItemList.length === 0) {
+            this.$modal.msgError("请至少添加一个订单明细")
+            return
+          }
           this.form.totalAmount = this.totalAmount
           if (this.form.saleOrderId != null) {
             updateSaleOrder(this.form).then(response => {

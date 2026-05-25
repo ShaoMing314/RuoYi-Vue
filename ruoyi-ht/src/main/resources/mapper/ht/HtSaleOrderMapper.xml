@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.ht.mapper.HtSaleOrderMapper">
+
+    <resultMap type="com.ruoyi.ht.domain.HtSaleOrder" id="HtSaleOrderResult">
+        <result property="saleOrderId"    column="sale_order_id"    />
+        <result property="orderNo"    column="order_no"    />
+        <result property="customerId"    column="customer_id"    />
+        <result property="customerName"    column="customer_name"    />
+        <result property="customerPhone"    column="customer_phone"    />
+        <result property="address"    column="address"    />
+        <result property="totalAmount"    column="total_amount"    />
+        <result property="status"    column="status"    />
+        <result property="confirmTime"    column="confirm_time"    />
+        <result property="deposit"    column="deposit"    />
+        <result property="balance"    column="balance"    />
+        <result property="remaining"    column="remaining"    />
+        <result property="paymentImages"    column="payment_images"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="delFlag"    column="del_flag"    />
+    </resultMap>
+
+    <sql id="selectHtSaleOrderVo">
+        select sale_order_id, order_no, customer_id, customer_name, customer_phone, address, total_amount, status, confirm_time, deposit, balance, remaining, payment_images, create_by, create_time, update_by, update_time, remark, del_flag from ht_sale_order
+    </sql>
+
+    <select id="selectHtSaleOrderList" parameterType="com.ruoyi.ht.domain.HtSaleOrder" resultMap="HtSaleOrderResult">
+        <include refid="selectHtSaleOrderVo"/>
+        <where>  
+            <if test="orderNo != null  and orderNo != ''">and order_no like concat('%', #{orderNo}, '%')</if>
+            <if test="customerName != null  and customerName != ''">and customer_name like concat('%', #{customerName}, '%')</if>
+            <if test="status != null  and status != ''">and status = #{status}</if>
+            <if test="address != null  and address != ''">and address like concat('%', #{address}, '%')</if>
+            <if test="delFlag != null and delFlag != ''">and del_flag = #{delFlag}</if>
+            <if test="params.beginTime != null and params.beginTime != ''">and date_format(create_time,'%y%m%d') &gt;= date_format(#{params.beginTime},'%y%m%d')</if>
+            <if test="params.endTime != null and params.endTime != ''">and date_format(create_time,'%y%m%d') &lt;= date_format(#{params.endTime},'%y%m%d')</if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectHtSaleOrderById" parameterType="Long" resultMap="HtSaleOrderResult">
+        <include refid="selectHtSaleOrderVo"/>
+        where sale_order_id = #{saleOrderId}
+    </select>
+
+    <insert id="insertHtSaleOrder" parameterType="com.ruoyi.ht.domain.HtSaleOrder" useGeneratedKeys="true" keyProperty="saleOrderId">
+        insert into ht_sale_order
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="orderNo != null and orderNo != ''">order_no,</if>
+            <if test="customerId != null">customer_id,</if>
+            <if test="customerName != null and customerName != ''">customer_name,</if>
+            <if test="customerPhone != null and customerPhone != ''">customer_phone,</if>
+            <if test="address != null and address != ''">address,</if>
+            <if test="totalAmount != null">total_amount,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="confirmTime != null">confirm_time,</if>
+            <if test="deposit != null">deposit,</if>
+            <if test="balance != null">balance,</if>
+            <if test="remaining != null">remaining,</if>
+            <if test="paymentImages != null and paymentImages != ''">payment_images,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="delFlag != null and delFlag != ''">del_flag,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="orderNo != null and orderNo != ''">#{orderNo},</if>
+            <if test="customerId != null">#{customerId},</if>
+            <if test="customerName != null and customerName != ''">#{customerName},</if>
+            <if test="customerPhone != null and customerPhone != ''">#{customerPhone},</if>
+            <if test="address != null and address != ''">#{address},</if>
+            <if test="totalAmount != null">#{totalAmount},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="confirmTime != null">#{confirmTime},</if>
+            <if test="deposit != null">#{deposit},</if>
+            <if test="balance != null">#{balance},</if>
+            <if test="remaining != null">#{remaining},</if>
+            <if test="paymentImages != null and paymentImages != ''">#{paymentImages},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="delFlag != null and delFlag != ''">#{delFlag},</if>
+         </trim>
+    </insert>
+
+    <update id="updateHtSaleOrder" parameterType="com.ruoyi.ht.domain.HtSaleOrder">
+        update ht_sale_order
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="orderNo != null and orderNo != ''">order_no = #{orderNo},</if>
+            <if test="customerId != null">customer_id = #{customerId},</if>
+            <if test="customerName != null and customerName != ''">customer_name = #{customerName},</if>
+            <if test="customerPhone != null and customerPhone != ''">customer_phone = #{customerPhone},</if>
+            <if test="address != null and address != ''">address = #{address},</if>
+            <if test="totalAmount != null">total_amount = #{totalAmount},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="confirmTime != null">confirm_time = #{confirmTime},</if>
+            <if test="deposit != null">deposit = #{deposit},</if>
+            <if test="balance != null">balance = #{balance},</if>
+            <if test="remaining != null">remaining = #{remaining},</if>
+            <if test="paymentImages != null">payment_images = #{paymentImages},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="delFlag != null and delFlag != ''">del_flag = #{delFlag},</if>
+        </trim>
+        where sale_order_id = #{saleOrderId}
+    </update>
+
+    <delete id="deleteHtSaleOrderById" parameterType="Long">
+        update ht_sale_order set del_flag = '1' where sale_order_id = #{saleOrderId}
+    </delete>
+
+    <delete id="deleteHtSaleOrderByIds" parameterType="Long">
+        update ht_sale_order set del_flag = '1' where sale_order_id in
+        <foreach item="saleOrderId" collection="array" open="(" separator="," close=")">
+            #{saleOrderId}
+        </foreach>
+    </delete>
+</mapper>

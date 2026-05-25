@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.ht.mapper.HtOrderItemMapper">
+
+    <resultMap type="com.ruoyi.ht.domain.HtOrderItem" id="HtOrderItemResult">
+        <result property="itemId"    column="item_id"    />
+        <result property="orderNo"    column="order_no"    />
+        <result property="itemType"    column="item_type"    />
+        <result property="productType"    column="product_type"    />
+        <result property="model"    column="model"    />
+        <result property="priceUnit"    column="price_unit"    />
+        <result property="price"    column="price"    />
+        <result property="quantity"    column="quantity"    />
+        <result property="totalPrice"    column="total_price"    />
+        <result property="location"    column="location"    />
+        <result property="width"    column="width"    />
+        <result property="height"    column="height"    />
+        <result property="wallThickness"    column="wall_thickness"    />
+        <result property="ymTrackType"    column="ym_track_type"    />
+        <result property="ymPanelCount"    column="ym_panel_count"    />
+        <result property="ymColor"    column="ym_color"    />
+        <result property="ymGlassType"    column="ym_glass_type"    />
+        <result property="pkmCoverType"    column="pkm_cover_type"    />
+        <result property="pkmColor"    column="pkm_color"    />
+        <result property="pkmGlassType"    column="pkm_glass_type"    />
+        <result property="lyShape"    column="ly_shape"    />
+        <result property="lyColor"    column="ly_color"    />
+        <result property="lyGlassType"    column="ly_glass_type"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="delFlag"    column="del_flag"    />
+    </resultMap>
+
+    <sql id="selectHtOrderItemVo">
+        select item_id, order_no, item_type, product_type, model, price_unit, price, quantity, total_price, location, width, height, wall_thickness, ym_track_type, ym_panel_count, ym_color, ym_glass_type, pkm_cover_type, pkm_color, pkm_glass_type, ly_shape, ly_color, ly_glass_type, create_by, create_time, update_by, update_time, remark, del_flag from ht_order_item
+    </sql>
+
+    <select id="selectHtOrderItemList" parameterType="com.ruoyi.ht.domain.HtOrderItem" resultMap="HtOrderItemResult">
+        <include refid="selectHtOrderItemVo"/>
+        <where>  
+            <if test="orderNo != null  and orderNo != ''">and order_no = #{orderNo}</if>
+            <if test="itemType != null  and itemType != ''">and item_type = #{itemType}</if>
+            <if test="productType != null  and productType != ''">and product_type = #{productType}</if>
+            <if test="model != null  and model != ''">and model like concat('%', #{model}, '%')</if>
+            <if test="delFlag != null and delFlag != ''">and del_flag = #{delFlag}</if>
+        </where>
+        order by item_id asc
+    </select>
+
+    <select id="selectHtOrderItemByOrderNo" parameterType="String" resultMap="HtOrderItemResult">
+        <include refid="selectHtOrderItemVo"/>
+        where order_no = #{orderNo} and del_flag = '0'
+        order by item_id asc
+    </select>
+
+    <select id="selectHtOrderItemById" parameterType="Long" resultMap="HtOrderItemResult">
+        <include refid="selectHtOrderItemVo"/>
+        where item_id = #{itemId}
+    </select>
+
+    <insert id="insertHtOrderItem" parameterType="com.ruoyi.ht.domain.HtOrderItem" useGeneratedKeys="true" keyProperty="itemId">
+        insert into ht_order_item
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="orderNo != null and orderNo != ''">order_no,</if>
+            <if test="itemType != null and itemType != ''">item_type,</if>
+            <if test="productType != null and productType != ''">product_type,</if>
+            <if test="model != null and model != ''">model,</if>
+            <if test="priceUnit != null and priceUnit != ''">price_unit,</if>
+            <if test="price != null">price,</if>
+            <if test="quantity != null">quantity,</if>
+            <if test="totalPrice != null">total_price,</if>
+            <if test="location != null and location != ''">location,</if>
+            <if test="width != null and width != ''">width,</if>
+            <if test="height != null and height != ''">height,</if>
+            <if test="wallThickness != null and wallThickness != ''">wall_thickness,</if>
+            <if test="ymTrackType != null and ymTrackType != ''">ym_track_type,</if>
+            <if test="ymPanelCount != null and ymPanelCount != ''">ym_panel_count,</if>
+            <if test="ymColor != null and ymColor != ''">ym_color,</if>
+            <if test="ymGlassType != null and ymGlassType != ''">ym_glass_type,</if>
+            <if test="pkmCoverType != null and pkmCoverType != ''">pkm_cover_type,</if>
+            <if test="pkmColor != null and pkmColor != ''">pkm_color,</if>
+            <if test="pkmGlassType != null and pkmGlassType != ''">pkm_glass_type,</if>
+            <if test="lyShape != null and lyShape != ''">ly_shape,</if>
+            <if test="lyColor != null and lyColor != ''">ly_color,</if>
+            <if test="lyGlassType != null and lyGlassType != ''">ly_glass_type,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="delFlag != null and delFlag != ''">del_flag,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="orderNo != null and orderNo != ''">#{orderNo},</if>
+            <if test="itemType != null and itemType != ''">#{itemType},</if>
+            <if test="productType != null and productType != ''">#{productType},</if>
+            <if test="model != null and model != ''">#{model},</if>
+            <if test="priceUnit != null and priceUnit != ''">#{priceUnit},</if>
+            <if test="price != null">#{price},</if>
+            <if test="quantity != null">#{quantity},</if>
+            <if test="totalPrice != null">#{totalPrice},</if>
+            <if test="location != null and location != ''">#{location},</if>
+            <if test="width != null and width != ''">#{width},</if>
+            <if test="height != null and height != ''">#{height},</if>
+            <if test="wallThickness != null and wallThickness != ''">#{wallThickness},</if>
+            <if test="ymTrackType != null and ymTrackType != ''">#{ymTrackType},</if>
+            <if test="ymPanelCount != null and ymPanelCount != ''">#{ymPanelCount},</if>
+            <if test="ymColor != null and ymColor != ''">#{ymColor},</if>
+            <if test="ymGlassType != null and ymGlassType != ''">#{ymGlassType},</if>
+            <if test="pkmCoverType != null and pkmCoverType != ''">#{pkmCoverType},</if>
+            <if test="pkmColor != null and pkmColor != ''">#{pkmColor},</if>
+            <if test="pkmGlassType != null and pkmGlassType != ''">#{pkmGlassType},</if>
+            <if test="lyShape != null and lyShape != ''">#{lyShape},</if>
+            <if test="lyColor != null and lyColor != ''">#{lyColor},</if>
+            <if test="lyGlassType != null and lyGlassType != ''">#{lyGlassType},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="delFlag != null and delFlag != ''">#{delFlag},</if>
+         </trim>
+    </insert>
+
+    <update id="updateHtOrderItem" parameterType="com.ruoyi.ht.domain.HtOrderItem">
+        update ht_order_item
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="orderNo != null and orderNo != ''">order_no = #{orderNo},</if>
+            <if test="itemType != null and itemType != ''">item_type = #{itemType},</if>
+            <if test="productType != null and productType != ''">product_type = #{productType},</if>
+            <if test="model != null and model != ''">model = #{model},</if>
+            <if test="priceUnit != null and priceUnit != ''">price_unit = #{priceUnit},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="quantity != null">quantity = #{quantity},</if>
+            <if test="totalPrice != null">total_price = #{totalPrice},</if>
+            <if test="location != null and location != ''">location = #{location},</if>
+            <if test="width != null and width != ''">width = #{width},</if>
+            <if test="height != null and height != ''">height = #{height},</if>
+            <if test="wallThickness != null and wallThickness != ''">wall_thickness = #{wallThickness},</if>
+            <if test="ymTrackType != null and ymTrackType != ''">ym_track_type = #{ymTrackType},</if>
+            <if test="ymPanelCount != null and ymPanelCount != ''">ym_panel_count = #{ymPanelCount},</if>
+            <if test="ymColor != null and ymColor != ''">ym_color = #{ymColor},</if>
+            <if test="ymGlassType != null and ymGlassType != ''">ym_glass_type = #{ymGlassType},</if>
+            <if test="pkmCoverType != null and pkmCoverType != ''">pkm_cover_type = #{pkmCoverType},</if>
+            <if test="pkmColor != null and pkmColor != ''">pkm_color = #{pkmColor},</if>
+            <if test="pkmGlassType != null and pkmGlassType != ''">pkm_glass_type = #{pkmGlassType},</if>
+            <if test="lyShape != null and lyShape != ''">ly_shape = #{lyShape},</if>
+            <if test="lyColor != null and lyColor != ''">ly_color = #{lyColor},</if>
+            <if test="lyGlassType != null and lyGlassType != ''">ly_glass_type = #{lyGlassType},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="delFlag != null and delFlag != ''">del_flag = #{delFlag},</if>
+        </trim>
+        where item_id = #{itemId}
+    </update>
+
+    <delete id="deleteHtOrderItemById" parameterType="Long">
+        update ht_order_item set del_flag = '1' where item_id = #{itemId}
+    </delete>
+
+    <delete id="deleteHtOrderItemByIds" parameterType="Long">
+        update ht_order_item set del_flag = '1' where item_id in
+        <foreach item="itemId" collection="array" open="(" separator="," close=")">
+            #{itemId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteHtOrderItemByOrderNo" parameterType="String">
+        update ht_order_item set del_flag = '1' where order_no = #{orderNo}
+    </delete>
+</mapper>
